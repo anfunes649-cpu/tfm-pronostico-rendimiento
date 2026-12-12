@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.DS_Store
+*.csv
+!**/resultados/*.csv
+simulacion/
+word/
+guia_linea_base_V3.md
