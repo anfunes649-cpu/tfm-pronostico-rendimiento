@@ -48,3 +48,18 @@ if __name__ == "__main__":
     an = anomalias(emis)
     an.to_csv("datos/anomalias.csv", index=False)
     print(an[(an.in1 == 14007) & (an.campania == 2022)].round(2).to_string(index=False))
+
+# Paso 7. RONI del último trimestre publicado al día 1 de cada emisión (CPC)
+TRIMESTRE = {10: "JJA", 11: "JAS", 12: "ASO", 1: "SON", 2: "OND", 3: "NDJ"}
+
+def agregar_roni(an):
+    r = pd.read_csv("datos/roni.txt", sep=r"\s+")
+    r = r.rename(columns={"SEAS": "trimestre", "YR": "campania", "ANOM": "roni"})
+    an = an.assign(trimestre=an.emision.map(TRIMESTRE))
+    return an.merge(r, on=["trimestre", "campania"], how="left").drop(columns="trimestre")
+
+if __name__ == "__main__":
+    final = agregar_roni(an)
+    final.to_csv("datos/variables.csv", index=False)
+    print(final.roni.isna().sum(), "faltantes de RONI")
+    print(final[final.in1 == 14007].groupby("campania").roni.first().loc[[2010, 2015, 2022]])
