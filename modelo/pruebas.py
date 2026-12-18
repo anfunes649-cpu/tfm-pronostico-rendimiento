@@ -1,7 +1,7 @@
 import numpy as np, pandas as pd
 
 r = pd.read_csv("resultados_ridge.csv")
-ALFA, B, EM = 0.15, 10000, [10, 11, 12, 1, 2, 3]
+ALFA, B, EM = 0.15, 2000, [10, 11, 12, 1, 2, 3]
 r["em"], r["et"] = (r["T"] * (r.A - r.A_hat)) ** 2, (r["T"] * r.A) ** 2
 r["bm"], r["bh"] = (r.p_mala - r.mala) ** 2, (r.p_hist - r.mala) ** 2
 prot = r.p_mala > ALFA
@@ -33,6 +33,6 @@ informe("H4 valor económico en 0,15, febrero", vre(S4.sum(0)), vre(S4[idx].sum(
 
 print("\nHabilidad por emisión:", dict(zip(EM, m0.round(3))))
 f = r[r.emision == 2].copy()
-f["tramo"] = pd.cut(f.p_mala, [0, .1, .2, .4, .6, 1], include_lowest=True)
+f["tramo"] = pd.cut(f.p_mala, [0, .1, .2, .3, .5, 1], include_lowest=True)
 print("\nConfiabilidad, febrero")
 print(f.groupby("tramo", observed=True).agg(p_media=("p_mala", "mean"), frecuencia=("mala", "mean"), n=("mala", "size")).round(3).to_string())
