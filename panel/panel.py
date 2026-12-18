@@ -58,3 +58,28 @@ def verdor(anio, mes):
     ini = ee.Date.fromYMD(anio, mes, 1)
     col = ee.ImageCollection("MODIS/061/MOD13Q1").select(["NDVI", "EVI"])
     return col.filterDate(ini, ini.advance(1, "month")).mean().multiply(0.0001)
+
+def mensual(anio, mes):
+    """Imagen del mes con las cinco variables como bandas, sobre la máscara de soja"""
+    return ee.Image.cat([lluvia(anio, mes), humedad(anio, mes), calor(anio, mes),
+                         verdor(anio, mes)]).updateMask(mascara) \
+        .set("anio", anio, "mes", mes)
+
+# Paso 5. Tabla de septiembre a febrero, campañas 2000/01 a 2024/25
+MESES = [9, 10, 11, 12, 1, 2]
+
+def tabla_mes(campania, mes):
+    anio = campania if mes >= 9 else campania + 1
+    fc = mensual(anio, mes).reduceRegions(collection=deptos, reducer=ee.Reducer.mean(),
+                                         crs=modis, tileScale=4)
+    return fc.map(lambda f: ee.Feature(None, f.toDictionary(["in1", "lluvia", "humedad",
+                  "calor", "NDVI", "EVI"])).set("campania", campania, "anio", anio, "mes", mes))
+
+def exportar(c0=2000, c1=2024):
+    fcs = [tabla_mes(c, m) for c in range(c0, c1 + 1) for m in MESES]
+    tarea = ee.batch.Export.table.toDrive(
+        collection=ee.FeatureCollection(fcs).flatten(), description="panel_mensual",
+        folder="tfm_panel", fileFormat="CSV",
+        selectors=["in1", "campania", "anio", "mes", "lluvia", "humedad", "calor", "NDVI", "EVI"])
+    tarea.start()
+    return tarea
