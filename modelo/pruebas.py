@@ -36,3 +36,13 @@ f = r[r.emision == 2].copy()
 f["tramo"] = pd.cut(f.p_mala, [0, .1, .2, .3, .5, 1], include_lowest=True)
 print("\nConfiabilidad, febrero")
 print(f.groupby("tramo", observed=True).agg(p_media=("p_mala", "mean"), frecuencia=("mala", "mean"), n=("mala", "size")).round(3).to_string())
+
+# Bandas de consistencia (Bröcker y Smith, 2007): frecuencias esperables si p_mala fuera correcta
+rng = np.random.default_rng(2026)
+print("\nBandas de consistencia, febrero")
+for tramo, g in f.groupby("tramo", observed=True):
+    p = g.p_mala.to_numpy()
+    sim = (rng.random((B, len(p))) < p).mean(axis=1)
+    lo, hi = np.percentile(sim, [2.5, 97.5])
+    obs = g.mala.mean()
+    print(f"{tramo}: observada {obs:.3f}, banda [{lo:.3f}; {hi:.3f}]", "fuera" if not lo <= obs <= hi else "dentro")
