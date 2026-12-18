@@ -13,3 +13,4 @@ Cada entrada se fijó antes de correr el análisis al que se aplica, salvo donde
 | 18 dic 2026 | Entrenamiento | Desde 2002/03, porque 2000/01 y 2001/02 no tienen campañas previas para la climatología | Consecuencia de calcular anomalías solo con campañas previas |
 | 18 dic 2026 | Validación interna | La tendencia de cada corte interno se ajusta solo con campañas previas a ese corte (corrige una fuga de información detectada antes de las pruebas finales) | Evitar usar información futura |
 | 18 dic 2026 | Referencia ENOS | Si la fase del ENOS tiene menos de tres campañas previas, se usan todas las campañas previas | Con una o dos campañas el promedio no es informativo |
+| 18 dic 2026 | Métricas ponderadas | Peso de cada par departamento y campaña igual a la superficie sembrada de esa misma campaña | Es una métrica de evaluación, no un dato del pronóstico |
