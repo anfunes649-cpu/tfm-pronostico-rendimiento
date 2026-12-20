@@ -46,3 +46,11 @@ for tramo, g in f.groupby("tramo", observed=True):
     lo, hi = np.percentile(sim, [2.5, 97.5])
     obs = g.mala.mean()
     print(f"{tramo}: observada {obs:.3f}, banda [{lo:.3f}; {hi:.3f}]", "fuera" if not lo <= obs <= hi else "dentro")
+
+# Tabla 18: habilidad de Brier por emisión y descomposición de la frecuencia histórica
+print("\nHabilidad de Brier por emisión")
+for e in EM:
+    S = sumas(e, ["bm", "bh"]); lo, hi = ic(hab(S[idx].sum(1)))
+    print(f"{e}: {hab(S.sum(0)):+.3f} [{lo:+.3f}; {hi:+.3f}]")
+k = f.groupby(pd.cut(f.p_hist, [0, .1, .2, .3, .5, 1], include_lowest=True), observed=True).agg(n=("mala", "size"), p=("p_hist", "mean"), o=("mala", "mean"))
+print(f"Frecuencia histórica: confiabilidad {(k.n * (k.p - k.o) ** 2).sum() / len(f):.4f}, resolución {(k.n * (k.o - f.mala.mean()) ** 2).sum() / len(f):.4f}")
