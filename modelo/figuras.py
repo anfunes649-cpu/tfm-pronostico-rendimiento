@@ -8,7 +8,7 @@ def coma(ax):
     if ax.get_xlabel() != "Mes de emisión":
         ax.xaxis.set_major_formatter(f)
 
-plt.rcParams.update({"font.family": "Arial", "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+plt.rcParams.update({"font.family": ["Arial", "Liberation Sans"], "font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 MESES = ["Oct", "Nov", "Dic", "Ene", "Feb", "Mar"]
 t = pd.read_csv("salidas/tabla_por_emision.csv")
 r = pd.read_csv("resultados_ridge.csv")
@@ -18,6 +18,10 @@ fig, ax = plt.subplots(figsize=(6, 3.5))
 x = np.arange(6)
 ax.errorbar(x, t.habilidad, yerr=[t.habilidad - t.IC_inf, t.IC_sup - t.habilidad], fmt="o-", color="#1f4e79", capsize=4)
 ax.axhline(0, color="grey", lw=0.8)
+# Recta ajustada sobre los seis meses (prueba de H3)
+b = np.polyfit(x, t.habilidad, 1)
+ax.plot(x, np.polyval(b, x), color="#c55a11", lw=1.2, ls="--", label=f"Recta ajustada, {b[0]:+.3f} por mes".replace(".", ","))
+ax.legend(frameon=False, loc="upper left")
 ax.set_xticks(x, MESES); ax.set_xlabel("Mes de emisión"); ax.set_ylabel("Índice de habilidad, ecuación (5)")
 coma(ax); fig.tight_layout(); fig.savefig("salidas/fig_habilidad.png", dpi=300)
 
@@ -48,7 +52,7 @@ for e, nombre, color in [(10, "Octubre", "#9dc3e6"), (2, "Febrero", "#1f4e79")]:
     ax.plot(q.CL, q.valor, color=color, label=nombre)
 ax.axhline(0, color="grey", lw=0.8); ax.axvline(0.15, color="grey", lw=0.8, ls=":")
 ax.set_ylim(-0.5, 1); ax.set_xlim(0, 1)
-ax.set_xlabel("Razón entre costo y pérdida, C/L"); ax.set_ylabel("Valor económico relativo, ecuación (9)")
+ax.set_xlabel("Razón entre costo y pérdida, C/L"); ax.set_ylabel("Valor económico relativo, ecuación (10)")
 ax.legend(frameon=False)
 coma(ax); fig.tight_layout(); fig.savefig("salidas/fig_valor.png", dpi=300)
 print("listo")
