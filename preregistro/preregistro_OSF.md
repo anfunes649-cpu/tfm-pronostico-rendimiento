@@ -1,19 +1,10 @@
-# Preregistro del TFM en OSF Registries
+# Plan de análisis registrado en OSF, versión en español
 
-Borrador del 12 de diciembre de 2026, adaptado a la plantilla Secondary Data Preregistration de OSF (van den Akker et al., 2021), que está pensada para datos que ya existen y son públicos, como los de este trabajo. Los apartados siguen el orden de las 25 preguntas de la plantilla, y cada uno lleva entre paréntesis el nombre de la pregunta en inglés para que copies el texto en el lugar correcto. Todas las decisiones abiertas del plan quedaron fijadas el 12 de diciembre de 2026. Solo queda la confirmación del final.
+Plan de análisis registrado en OSF Registries el 12 de diciembre de 2026, https://doi.org/10.17605/OSF.IO/EV4UD, con la plantilla Secondary Data Preregistration (van den Akker et al., 2021). Los apartados siguen el orden de las 25 preguntas de la plantilla, con su nombre en inglés entre paréntesis.
 
-## Cómo se hace en la práctica
+El texto registrado es el inglés, que está en preregistro_OSF_en.md. Si hubiera alguna diferencia entre ambos, vale el registrado.
 
-1. Crea una cuenta gratuita en osf.io. Conviene que sea con el mismo correo con que firmas el TFM y que la vincules a tu ORCID si tienes uno.
-2. Crea un proyecto OSF con el título del TFM. El proyecto es la carpeta de trabajo, se puede editar siempre y puede quedar privado.
-3. Sube al proyecto un zip del repositorio en la versión que vas a registrar. OSF permite conectar GitHub como complemento, pero un archivo propio en el proyecto asegura que la copia del código quede congelada con el registro, aunque el repositorio siga siendo privado.
-4. Sube también este texto en PDF y el plan de trabajo vigente, para que queden congelados junto con el registro.
-5. Desde el proyecto entra en Registrations, elige New registration y la plantilla Secondary Data Preregistration. Copia cada pregunta de este borrador. El formulario se guarda como borrador y lo puedes completar en varias sesiones.
-6. Antes de enviar, decide el embargo. OSF permite dejar el registro oculto hasta cuatro años y hacerlo público después. Te sugiero un embargo hasta la defensa del TFM, porque la fecha del registro queda sellada igual y el contenido se publica cuando tú quieras.
-7. Al enviar, OSF muestra un plazo breve para cancelar, que conviene leer en ese momento. Pasado ese plazo el registro es permanente. Se puede retirar, pero queda una constancia pública con el título y la fecha.
-8. Anota el enlace y el DOI que asigna OSF. En el plan, en V.4, conviene citar el registro en lugar de decir solo que el plan quedará fechado con un commit.
-
-Haz un último commit en el repositorio con este texto antes de registrar, y anota su identificador en la pregunta 18.
+El contenido es el de la versión 8647634 de este repositorio, etiqueta registro-osf. Respecto de ella solo se quitaron las notas de trabajo y se agregó, al final de la pregunta 18, la frase del registro que indica dónde está guardado su texto. Los cambios posteriores al registro están en desvios_preregistro.md.
 
 ## Parte 1. Información del estudio (Study information)
 
@@ -23,7 +14,7 @@ Pronóstico probabilístico mensual del rendimiento de la soja por departamento 
 
 ### 2. Autores (Authors)
 
-Andrés Funes, autor del trabajo final de la Maestría en Big Data and Business Analytics de ADEN. Agrega tu ORCID si lo tienes.
+Andrés Funes, autor del trabajo final de la Maestría en Big Data and Business Analytics de ADEN.
 
 ### 3. Preguntas de investigación (Research questions)
 
@@ -72,8 +63,6 @@ Sí. Todas las fuentes son públicas y gratuitas. ERA5-Land y los productos MODI
 - SAGyP, archivo de marzo de 2026. Se leyó por primera vez y se descargó el 8 de diciembre de 2026.
 - NASA POWER, climatología de lluvia de 2001 a 2025, consultada el 11 de diciembre de 2026 para describir el área de estudio. No forma parte del pronóstico.
 - CHIRPS, ERA5-Land, MODIS, RONI y el Mapa Nacional de Cultivos todavía no se descargaron.
-
-Confirma estas fechas con las de tus archivos.
 
 ### 9. Obtención de los datos (Data collection)
 
@@ -148,7 +137,7 @@ Antes de este registro se hizo lo siguiente.
 - Como conocimiento general del sector agropecuario, se sabe que la campaña 2022/23 fue una sequía asociada a La Niña. Ese conocimiento no surge de ningún análisis propio que cruce clima y rendimiento.
 - No se descargaron todavía CHIRPS, ERA5-Land, MODIS ni el RONI, y no se ajustó ningún modelo que relacione variables explicativas con el rendimiento campaña por campaña.
 
-Lo que ya se sabe del rendimiento puede influir en decisiones como el umbral de campaña mala o la forma de la tendencia, y saber qué campañas fueron malas puede influir en la elección de variables explicativas. Para limitar ese sesgo, esas decisiones quedan fijadas en este registro antes de tocar los datos de clima y vegetación, y sus alternativas se informan como análisis de sensibilidad.
+Lo que ya se sabe del rendimiento puede influir en decisiones como el umbral de campaña mala o la forma de la tendencia, y saber qué campañas fueron malas puede influir en la elección de variables explicativas. Para limitar ese sesgo, esas decisiones quedan fijadas en este registro antes de tocar los datos de clima y vegetación, y sus alternativas se informan como análisis de sensibilidad. El texto de este registro está en el mismo repositorio, versión 8647634.
 
 ## Parte 5. Análisis (Analyses)
 
@@ -189,7 +178,3 @@ Se repite el análisis principal con los percentiles 10 y 20, con rendimiento so
 ### 25. Análisis exploratorios (Exploratory analysis)
 
 Se presentarán como exploratorios los modelos con la lluvia del último mes, el EVI máximo y el TVDI agregados a las cinco variables confirmatorias, la comparación entre los modelos alternativos, los resultados por departamento, los meses de emisión distintos del principal, la evaluación de la campaña 2025/26 si se publica y cualquier análisis que no figure en este registro. Si hace falta apartarse del plan, el cambio se informará con su justificación y se presentarán los resultados con y sin la modificación.
-
-## Antes de enviar
-
-PENDIENTE. Confirma que la pregunta 18 incluye todo lo que ya miraste de los datos. Si en algún momento viste lluvia, NDVI u otra variable de una campaña puntual junto con su rendimiento, agrégalo. Es mejor declarar de más que de menos.

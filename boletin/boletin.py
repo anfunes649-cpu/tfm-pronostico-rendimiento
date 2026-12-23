@@ -2,7 +2,7 @@
 # Lee las salidas del modelo principal y genera, por emisión, un PDF de dos páginas A4, sus PNG y un CSV.
 # Uso, python boletin.py            (las dos emisiones del prototipo)
 #      python boletin.py 2022 2     (campaña 2022/23, emisión de febrero)
-import subprocess, sys
+import re, subprocess, sys
 from pathlib import Path
 from statistics import NormalDist
 import numpy as np, pandas as pd, matplotlib
@@ -83,6 +83,9 @@ def preparar(c, e):
     return g.sort_values("p_mala", ascending=False), ant
 
 # ------------------------------- dibujo -------------------------------
+LOGO = [(k, [np.array([p.split() for p in t.split("L")], float) for t in re.findall(r"M([^Z]+)Z", d)])
+        for k, d in re.findall(r'fill="(#\w+)"[^>]*? d="([^"]+)"', (AQUI / "logo.svg").read_text(encoding="utf-8"))]
+
 W, H, M = 8.27, 11.69, 0.6
 fx = lambda x: x / W
 fy = lambda y: 1 - y / H
@@ -94,6 +97,13 @@ def marco(f, pagina):
     linea(f, 0.52, TINTA, 0.8); linea(f, H - 0.62, FILETE, 0.5)
     f.text(fx(M), fy(H - 0.45), "Prototipo retrospectivo, calculado solo con las campañas anteriores a la que se pronostica.", fontsize=6.5, color=ACENTO, weight="bold")
     f.text(fx(W - M), fy(H - 0.45), "Todas las cifras, en el CSV que acompaña al boletín", fontsize=6.5, color=GRIS, ha="right")
+
+def logo(f, derecha, arriba, lado):
+    """Dibuja logo.svg (cuadro de 100 x 100) como vector, en pulgadas, con su borde derecho y superior en esa posición"""
+    P = np.vstack([p for _, ps in LOGO for p in ps]); x1, y0 = P[:, 0].max(), P[:, 1].min(); q = lado / 100
+    for color, ps in LOGO:
+        for p in ps:
+            f.add_artist(Polygon(np.c_[fx(derecha + (p[:, 0] - x1) * q), fy(arriba + (p[:, 1] - y0) * q)], closed=True, fc=color, ec="none", transform=f.transFigure))
 
 def seccion(f, y, titulo, sub=None, x=M):
     f.text(fx(x), fy(y), titulo, fontsize=11, color=TINTA, weight="bold")
@@ -156,7 +166,7 @@ def boletin(c, e):
     color = lambda p: next(k for lo, hi, k, _ in clases if lo < p <= hi)
 
     # ---------------- página 1 ----------------
-    f = plt.figure(figsize=(W, H)); marco(f, 1)
+    f = plt.figure(figsize=(W, H)); marco(f, 1); logo(f, W - M, 0.62, 0.6)
     f.text(fx(M), fy(1.0), "Boletín mensual de riesgo de campaña mala", fontsize=19, color=TINTA, weight="bold")
     f.text(fx(M), fy(1.32), f"Soja, campaña {camp_txt(c)}, 19 departamentos de Córdoba", fontsize=10, color=GRIS)
     f.add_artist(FancyBboxPatch((fx(W - M - 1.75), fy(1.36)), fx(1.75), 0.017, boxstyle="round,pad=0,rounding_size=0.002",

@@ -2,13 +2,21 @@
 __pycache__/
 .DS_Store
 *.csv
-!**/resultados/*.csv
 simulacion/
 word/
-guia_linea_base_V3.md
-guia_2_preregistro_y_datos.md
-
+guia_*.md
 panel/inta/
 panel/limites/
-panel/datos/
-__pycache__/
+panel/datos/*
+
+# Datos y resultados que sí se publican
+!linea_base/estimaciones-agricolas-2026-03.csv
+!linea_base/resultados/*.csv
+!panel/datos/panel_mensual.csv
+!panel/datos/tvdi_mensual.csv
+!panel/datos/tvdi_bordes.csv
+!panel/datos/roni.txt
+!modelo/resultados_ridge.csv
+!modelo/salidas/*.csv
+!boletin/salidas/*.csv
+boletin/salidas/*.png

@@ -1,8 +1,8 @@
-# OSF preregistration, English text ready to paste
+# Analysis plan registered on OSF
 
-Template: Secondary Data Preregistration (van den Akker et al., 2021). The answers follow the 25 questions of the template in their order, grouped by the pages of the OSF form. The question labels are given as in the template. If a label on the form reads slightly differently, match it by its number and order.
+Analysis plan registered on OSF Registries on 12 December 2026, https://doi.org/10.17605/OSF.IO/EV4UD, using the Secondary Data Preregistration template (van den Akker et al., 2021). The answers follow the 25 questions of the template in their order.
 
-Before submitting, see the last section.
+The content is that of version 8647634 of this repository, tag registro-osf. Compared with it, only the working notes were removed, and the sentence of the registration that states where its text is kept was added at the end of Q18. Changes made after the registration are listed in desvios_preregistro.md.
 
 ---
 
@@ -136,7 +136,7 @@ The following was done before this registration.
 - As general knowledge of the agricultural sector, it is known that the 2022/23 season was a drought associated with La Niña. This knowledge does not come from any analysis by the author relating climate and yield.
 - CHIRPS, ERA5-Land, MODIS and RONI have not been downloaded yet, and no model relating predictors to yield season by season has been fitted.
 
-What is already known about yield could influence decisions such as the bad-season threshold or the trend shape, and knowing which seasons were bad could influence the choice of predictors. To limit that bias, these decisions are fixed in this registration before the climate and vegetation data are accessed, and their alternatives are reported as sensitivity analyses.
+What is already known about yield could influence decisions such as the bad-season threshold or the trend shape, and knowing which seasons were bad could influence the choice of predictors. To limit that bias, these decisions are fixed in this registration before the climate and vegetation data are accessed, and their alternatives are reported as sensitivity analyses. The text of this registration is in the same repository, commit 8647634.
 
 ---
 
@@ -175,9 +175,3 @@ The main analysis is repeated with the 10th and 20th percentile thresholds, with
 ### Q25. Exploratory analysis
 
 The following will be presented as exploratory. Models adding last-month rainfall, maximum EVI and TVDI to the five confirmatory predictors, the comparison between alternative models, results by department, issue months other than the main one, the evaluation of season 2025/26 if released, and any analysis not listed in this registration. If a deviation from this plan becomes necessary, it will be reported with its justification and results will be shown with and without the change.
-
----
-
-## Before submitting
-
-PENDING. Confirm that Q18 lists everything you have already looked at in the data. If at any point you looked at rainfall, NDVI or any other variable for a specific season together with its yield, add it. It is better to declare too much than too little. Also check the dates in Q8 against your files, and make a final commit with this text and add its identifier to Q18.

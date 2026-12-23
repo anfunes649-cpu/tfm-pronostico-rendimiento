@@ -1,5 +1,5 @@
 import numpy as np, pandas as pd
-r = pd.read_csv("05_codigo/modelo/resultados_ridge.csv")
+r = pd.read_csv("resultados_ridge.csv")
 r["em"] = (r["T"] * (r.A - r.A_hat))**2
 r["et"] = (r["T"] * r.A)**2
 r["bm"] = (r.p_mala - r.mala)**2
